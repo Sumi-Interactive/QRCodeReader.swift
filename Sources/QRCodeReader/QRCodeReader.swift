@@ -131,7 +131,7 @@ public final class QRCodeReader: NSObject, AVCaptureMetadataOutputObjectsDelegat
     super.init()
 
     sessionQueue.async { [weak self] in
-      guard let self = self else { return }
+      guard let self else { return }
       self.configureDefaultComponents(withCaptureDevicePosition: captureDevicePosition)
     }
   }
@@ -201,8 +201,7 @@ public final class QRCodeReader: NSObject, AVCaptureMetadataOutputObjectsDelegat
    */
   public func startScanning() {
     sessionQueue.async { [weak self] in
-      guard let self = self else { return }
-      guard !self.session.isRunning else { return }
+      guard let self, !self.session.isRunning else { return }
 
       self.session.startRunning()
 
@@ -215,8 +214,7 @@ public final class QRCodeReader: NSObject, AVCaptureMetadataOutputObjectsDelegat
   /// Stops scanning the codes.
   public func stopScanning() {
     sessionQueue.async { [weak self] in
-      guard let self = self else { return }
-      guard self.session.isRunning else { return }
+      guard let self, self.session.isRunning else { return }
 
       self.session.stopRunning()
 
